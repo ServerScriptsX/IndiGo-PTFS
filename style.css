@@ -1,0 +1,347 @@
+:root {
+    --indigo: #003366;
+    --sky: #0080ff;
+    --bg: #011364;
+    --card: #0f172a;
+    --radius: 32px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: 'Cal Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 5%; /* Slightly reduced padding for a sleeker look when scrolling */
+    position: fixed;    /* This keeps the navbar in view while scrolling */
+    top: 0;             /* Stick to the very top */
+    left: 12.5%;            /* Align to the left edge */
+    width: 75%;        /* Ensure it stretches across the screen */
+    z-index: 1000;      /* Increased z-index to stay above ALL other elements */
+    background: rgb(1, 19, 100); /* Matches your --bg color with transparency */   /* Professional blur effect */
+    border-bottom: 1px solid rgba(0, 128, 255, 0.2); /* Subtle blue border */
+    border-radius: 20px;
+    margin-top: 20px;
+    font-size: 2rem;
+    text-align: center;
+    align-self: center;
+    align-content: center;
+
+}
+.sky { color: var(--sky); }
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { color: white; text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; }
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-image 1s ease-in-out; 
+    background-image: linear-gradient(to bottom, rgba(20, 27, 56, 0), var(--bg)), 
+                      url('image1.png');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.hero-content {
+    background: rgba(255, 255, 255, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 60px 100px;
+    border-radius: 40px;
+    border: 10px solid rgb(0, 0, 0);
+    margin-top: 20px;
+    width: 900px;
+}
+
+.brand-assets {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.brand-icon { width: 120px; }
+.brand-text-img { height: 80px; width: auto; }
+
+.cycler-box { height: 40px; margin-bottom: 30px; }
+#cycler { 
+    font-size: 2rem; 
+    color: var(--sky); 
+    letter-spacing: 4px; 
+    display: block; 
+    transition: all 0.6s ease;
+}
+
+.btn-main {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 1.2rem 3rem;
+    background: var(--sky);
+    color: var(--indigo);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 5px solid rgb(0, 0, 0);
+}
+.btn-main:hover { transform: scale(1.1); background: white; }
+
+/* FLIGHT BOARD STYLING (Restored) */
+.flight-board-section {
+    padding: 40px 5%;
+    margin-top: -60px;
+    position: relative;
+    z-index: 5;
+}
+
+.glass-panel {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 1px solid var(--sky);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+}
+
+.live-indicator {
+    background: #ef4444;
+    color: white;
+    font-size: 0.6rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    animation: pulse 2s infinite;
+}
+
+.flight-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.flight-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1fr;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 15px;
+    align-items: center;
+    transition: 0.3s;
+}
+.flight-row:hover { background: rgba(255, 255, 255, 0.08); }
+
+.f-time { color: var(--sky); font-weight: bold; }
+.f-dest { font-size: 1.2rem; }
+.f-status { text-align: right; color: #10b981; font-weight: bold; }
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* LEADERSHIP SECTION - BACKGROUND STROKES */
+.leadership-section { 
+    padding: 100px 5%; 
+    text-align: center; 
+    position: relative;
+    overflow: hidden; 
+    background: var(--bg);
+}
+
+/* The sweeping lines behind the cards */
+.leadership-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 100px,
+        rgba(255, 255, 255, 0.05) 105px,
+        rgba(255, 255, 255, 0.1) 110px,
+        rgba(255, 255, 255, 0.05) 115px,
+        transparent 120px
+    );
+    animation: backgroundSweep 15s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes backgroundSweep {
+    from { transform: translate(0, 0); }
+    to { transform: translate(150px, 150px); }
+}
+
+.section-title { font-size: 3rem; margin-bottom: 60px; letter-spacing: -1px; position: relative; z-index: 1; }
+
+.tiles-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.pilot-tile {
+    background: var(--card);
+    flex: 0 1 320px;
+    border-radius: 24px; /* Fixed border radius */
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.4s;
+}
+
+.pilot-tile:hover { 
+    transform: translateY(-15px); 
+    border-color: var(--sky); 
+}
+
+.tile-image {
+    height: 350px;
+    background: #1e293b;
+    overflow: hidden;
+}
+.tile-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.tile-info { padding: 30px; text-align: left; }
+.tile-info h4 { font-size: 1.5rem; margin: 5px 0; text-align: center; }
+.pilot-role { color: #ffffff; font-size: 0.9rem; text-align: center; }
+
+/* FOOTER */
+.footer { padding: 50px; text-align: center; opacity: 0.4; font-size: 1.2rem; }
+/* PROMO SECTION */
+.promo-section {
+    padding: 80px 10%;
+    background: var(--bg);
+}
+
+.promo-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.promo-text-side { flex: 1; }
+.promo-text-side h2 { font-size: 3rem; margin-bottom: 20px; line-height: 1.1; }
+.promo-text-side p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 25px; }
+
+.promo-features { display: flex; gap: 20px; font-weight: bold; color: var(--sky); }
+
+.promo-visual-side { flex: 1; }
+.carousel {
+    height: 450px;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0, 128, 255, 0.3);
+    width: 820px;
+}
+
+.carousel-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+.carousel-img.active { opacity: 1; }
+
+/* ENHANCED FLEET SECTION */
+.fleet-section { 
+    padding: 100px 5%; 
+    text-align: center; 
+    background: var(--bg);
+}
+
+.fleet-grid {
+    display: grid;
+    /* Changed minmax from 250px to 400px for significantly wider cards */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 40px; /* Increased gap for better spacing */
+    max-width: 1400px; /* Expanded max-width to allow larger cards to breathe */
+    margin: 0 auto;
+}
+
+.fleet-card {
+    background: var(--card);
+    border-radius: 28px; /* Slightly rounder for the larger size */
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.fleet-card:hover { 
+    transform: scale(1.03); /* Subtle zoom effect */
+    border-color: var(--sky);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* BIGGER IMAGE AREA */
+.plane-img-wrapper { 
+    height: 280px; /* Increased from 180px */
+    background: #1e293b;
+    position: relative;
+    overflow: hidden;
+}
+
+.plane-img-wrapper img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.fleet-card:hover .plane-img-wrapper img {
+    transform: scale(1.1); /* Image zooms in slightly on hover */
+}
+
+/* BIGGER TEXT AREA */
+.fleet-info { 
+    padding: 35px; /* Increased padding */
+}
+
+.fleet-info h3 { 
+    color: var(--sky); 
+    margin-bottom: 15px; 
+    font-size: 1.8rem; /* Larger title */
+    letter-spacing: -0.5px;
+}
+
+.fleet-info p { 
+    font-size: 1.05rem; /* Larger description text */
+    opacity: 0.8; 
+    line-height: 1.6;
+}
