@@ -1,5 +1,5 @@
 const PHRASES = ["#goIndiGo", "On-Time, Everytime", "IndiGo CarGo", "6E Operations", "Indigo Pilot Training Flight Simulator"];
-const HERO_IMAGES = ['image1.png', 'image2.png', 'image3.png']; 
+const HERO_IMAGES = ['image1.png', '2.jpg', '787 top.png']; 
 const DIRECTORS = [
     { id: 2584824134, tileIndex: 3}, // AviaVey
     { id: 1739114234, tileIndex: 1 }, // Ragz
@@ -9,7 +9,7 @@ const DIRECTORS = [
     { id: 2884455801, tileIndex: 5 }  // Dhruv
 ];
 
-const GIST_ID = "c93efda20f8323f525057d9ec906bcb7"; // Update this after Step 2
+const GIST_ID = "c93efda20f8323f525057d9ec906bcb7"; 
 const GIST_URL = `https://api.github.com/gists/${GIST_ID}`;
 
 class SiteEngine {
@@ -26,11 +26,9 @@ class SiteEngine {
         this.startHeroSlider();
         this.fetchHeadshots();
         this.updateFlightBoard();
-        this.startPromoCarousel(); // Correctly calling the method
+        this.startPromoCarousel(); 
         setInterval(() => this.updateFlightBoard(), 60000);
     }
-
-    // This must be its own separate method outside of init()
     startPromoCarousel() {
         const slides = document.querySelectorAll('.carousel-img');
         let current = 0;
