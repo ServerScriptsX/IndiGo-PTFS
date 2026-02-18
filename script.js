@@ -1,80 +1,58 @@
-const PHRASES = ["#goIndiGo", "On-Time, Everytime", "IndiGo CarGo", "6E Operations", "Indigo Pilot Training Flight Simulator"];
+// Replace the entire script.js with this version
+const PHRASES = ["#goIndiGo", "On-Time, Everytime", "IndiGo CarGo", "6E Operations"];
 const HERO_IMAGES = ['image1.png', '2.jpg', '787 top.png']; 
 const DIRECTORS = [
-    { id: 2584824134, tileIndex: 3}, // AviaVey
-    { id: 1739114234, tileIndex: 1 }, // Ragz
-    { id: 2848225325, tileIndex: 2 }, // Lemoon
-    { id: 10352700426, tileIndex: 3 }, // Peter
-    { id: 2564116317, tileIndex: 4 }, // Nitro
-    { id: 2884455801, tileIndex: 5 }  // Dhruv
+    { id: 2584824134, role: "Chairman", rank: 1 },
+    { id: 1739114234, role: "Vice Chairman", rank: 2 },
+    { id: 2848225325, role: "COO", rank: 3 },
+    { id: 10352700426, role: "Managing Director", rank: 4 },
+    { id: 2564116317, role: "Director", rank: 5 },
+    { id: 2884455801, role: "Director", rank: 6 }
 ];
 
-const GIST_ID = "c93efda20f8323f525057d9ec906bcb7"; 
+const GIST_ID = "c93efda20f8323f525057d9ec906bcb7";
 const GIST_URL = `https://api.github.com/gists/${GIST_ID}`;
 
 class SiteEngine {
     constructor() {
         this.idx = 0;
-        this.heroIdx = 0;
-        this.el = document.getElementById('cycler');
-        this.heroEl = document.querySelector('.hero');
         this.init();
     }
 
     init() {
-        this.startCycle();
-        this.startHeroSlider();
         this.fetchHeadshots();
         this.updateFlightBoard();
-        this.startPromoCarousel(); 
+        this.syncAnnouncements(); // New: Pulls from Staff Portal updates
         setInterval(() => this.updateFlightBoard(), 60000);
     }
-    startPromoCarousel() {
-        const slides = document.querySelectorAll('.carousel-img');
-        let current = 0;
-        
-        // Ensure slides exist before starting timer to avoid errors
-        if (slides.length === 0) return;
 
-        setInterval(() => {
-            slides[current].classList.remove('active');
-            current = (current + 1) % slides.length;
-            slides[current].classList.add('active');
-        }, 4000); 
-    }
-
-    startCycle() {
-        setInterval(() => {
-            this.el.style.opacity = '0';
-            this.el.style.filter = 'blur(10px)';
-            this.el.style.transform = 'translateY(-10px)';
-            setTimeout(() => {
-                this.idx = (this.idx + 1) % PHRASES.length;
-                this.el.innerText = PHRASES[this.idx];
-                this.el.style.opacity = '1';
-                this.el.style.filter = 'blur(0px)';
-                this.el.style.transform = 'translateY(0)';
-            }, 500);
-        }, 5000);
-    }
-
-    startHeroSlider() {
-        setInterval(() => {
-            this.heroIdx = (this.heroIdx + 1) % HERO_IMAGES.length;
-            this.heroEl.style.backgroundImage = `linear-gradient(to bottom, rgba(2, 6, 23, 0.3), #011364), url('${HERO_IMAGES[this.heroIdx]}')`;
-        }, 5000);
+    async syncAnnouncements() {
+        const hub = document.getElementById('announcement-feed');
+        if(!hub) return;
+        try {
+            const res = await fetch(GIST_URL);
+            const data = await res.json();
+            const updates = JSON.parse(data.files["announcements.json"].content);
+            
+            hub.innerHTML = updates.map(upd => `
+                <div class="update-card ${upd.type}">
+                    <small>${upd.type.toUpperCase()} • ${upd.date}</small>
+                    <p>${upd.content}</p>
+                </div>
+            `).join('');
+        } catch (e) { console.error("Update Sync Error"); }
     }
 
     async fetchHeadshots() {
-        const ids = DIRECTORS.map(d => d.id).join(',');
-        try {
-            const response = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${ids}&size=420x420&format=Png&isCircular=false`);
-            const data = await response.json();
-            const tiles = document.querySelectorAll('.pilot-tile img');
-            data.data.forEach((imgData, index) => {
-                if(tiles[index]) tiles[index].src = imgData.imageUrl;
-            });
-        } catch (e) { console.error("Headshot error:", e); }
+        // Sorts directors by rank before fetching images
+        const sorted = DIRECTORS.sort((a, b) => a.rank - b.rank);
+        const ids = sorted.map(d => d.id).join(',');
+        const response = await fetch(`https://thumbnails.roproxy.com/v1/users/avatar-headshot?userIds=${ids}&size=420x420&format=Png&isCircular=false`);
+        const data = await response.json();
+        const tiles = document.querySelectorAll('.pilot-tile img');
+        data.data.forEach((imgData, index) => {
+            if(tiles[index]) tiles[index].src = imgData.imageUrl;
+        });
     }
 
     async updateFlightBoard() {
@@ -83,23 +61,15 @@ class SiteEngine {
             const res = await fetch(GIST_URL);
             const data = await res.json();
             const flights = JSON.parse(data.files["flights.json"].content);
-
             board.innerHTML = flights.map(f => `
                 <div class="flight-row">
                     <div class="f-time cal-sans">${f.time}</div>
                     <div class="f-dest">${f.dest.toUpperCase()}</div>
                     <div class="f-gate">GATE ${f.gate}</div>
-                    <div class="f-action">
-                        <span class="f-status ${f.status.toLowerCase()}">${f.status}</span>
-                        <a href="${f.link}" class="btn-join-mini" target="_blank">JOIN</a>
-                    </div>
+                    <div class="f-status ${f.status.toLowerCase()}">${f.status}</div>
                 </div>
             `).join('');
-        } catch (e) { 
-            console.error("Board Error:", e);
-            board.innerHTML = `<div class="flight-row">Waiting for first flight from Discord...</div>`; 
-        }
+        } catch (e) { board.innerHTML = "Awaiting Dispatch..."; }
     }
 }
-
 document.addEventListener('DOMContentLoaded', () => new SiteEngine());
